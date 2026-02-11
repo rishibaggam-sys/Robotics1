@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ROBOTICS I Project</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    #buttonArea {
+      position: relative;
+      width: 500px;
+      height: 300px;
+      border: 1px solid black;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .projectButton {
+      position: absolute;
+      padding: 10px 15px;
+      background-color: blue;
+      color: white;
+      font-size: 14px;
+      cursor: not-allowed;
+      left: 0px;
+      top: 0px;
+    }
+
+    /* ROBOTICS word */
+    #secretWord {
+      color: black;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.3s;
+    }
+
+    /* Flash effect */
+    .flash {
+      color: red !important;
+    }
+
+    /* ===== POPUP ===== */
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+
+    #popup {
+      background: white;
+      width: 300px;
+      padding: 20px;
+      margin: 150px auto;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    #popup input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px 0;
+    }
+
+    #popup button {
+      padding: 8px 12px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    #error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>
+    Welcome to my <span id="secretWord">ROBOTICS</span> I Project
+  </h1>
+  <h3>By: Rishi B.</h3>
+  <p>This is a project and display of all my experience and robots I've built. Its so understandable you could read it even if the words were backwards</p>
+
+  <div id="buttonArea">
+    <button id="runawayBtn" class="projectButton">
+      Click here to view all my projects
+    </button>
+  </div>
+
+  <!-- POPUP -->
+  <div id="overlay">
+    <div id="popup">
+      <h3>Enter Secret Code</h3>
+      <p>(find today's eldrow answer)</p>
+      <input type="text" id="codeInput" placeholder="Code here">
+      <div id="error"></div>
+      <button id="submitCode">Submit</button>
+      <button id="closePopup">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const area = document.getElementById("buttonArea");
+    const btn = document.getElementById("runawayBtn");
+    const secretWord = document.getElementById("secretWord");
+
+    const overlay = document.getElementById("overlay");
+    const submitCode = document.getElementById("submitCode");
+    const closePopup = document.getElementById("closePopup");
+    const codeInput = document.getElementById("codeInput");
+    const error = document.getElementById("error");
+
+    let buttonLocked = true;
+    const SECRET_CODE = "robot123";
+
+    // Runaway behavior
+    btn.addEventListener("mouseover", () => {
+      if (!buttonLocked) return;
+
+      const maxX = area.clientWidth - btn.offsetWidth;
+      const maxY = area.clientHeight - btn.offsetHeight;
+
+      btn.style.left = Math.random() * maxX + "px";
+      btn.style.top = Math.random() * maxY + "px";
+    });
+
+    // Disable clicking until unlocked
+    btn.addEventListener("click", (e) => {
+      if (buttonLocked) {
+        e.preventDefault();
+        return;
+      }
+      location.href = "p2.html";
+    });
+
+    // Click ROBOTICS → show popup
+    secretWord.addEventListener("click", () => {
+      if (!buttonLocked) return;
+      overlay.style.display = "block";
+      codeInput.value = "";
+      error.textContent = "";
+      codeInput.focus();
+    });
+
+    // Submit code
+    submitCode.addEventListener("click", () => {
+      if (codeInput.value === SECRET_CODE) {
+        buttonLocked = false;
+        overlay.style.display = "none";
+        btn.style.cursor = "pointer";
+        alert("Access granted 😎");
+      } else {
+        error.textContent = "Incorrect code!";
+      }
+    });
+
+    closePopup.addEventListener("click", () => {
+      overlay.style.display = "none";
+    });
+
+    // FLASH ROBOTICS RED every 10s for 2s
+    setInterval(() => {
+      secretWord.classList.add("flash");
+      setTimeout(() => {
+        secretWord.classList.remove("flash");
+      }, 2000);
+    }, 10000);
+  </script>
+</body>
+</html>
